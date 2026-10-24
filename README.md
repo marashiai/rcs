@@ -58,10 +58,11 @@ configuration.
 ## Hunk
 
 [Hunk](https://hunk.dev) is the diff viewer for agent reviews. The
-`hashimoto-review` skill in `marashiai/skills` opens a review and applies numbered
-notes in the order Hunk shows them, so `}` and `{` step through the notes in
-sequence. Hunk's `review-note-navigator` example extension lists every note on
-`F8`.
+`hashimoto-review` skill in `marashiai/skills` opens a review in a new tab of
+the user's terminal, or in a new window when the terminal cannot open tabs, and
+applies numbered notes in the order Hunk shows them, so `}` and `{` step through
+the notes in sequence. Hunk's `review-note-navigator` example extension lists
+every note on `F8`.
 
 1. Install Hunk:
    ```sh
@@ -83,5 +84,6 @@ sequence. Hunk's `review-note-navigator` example extension lists every note on
    cp hunk/config.toml ~/.config/hunk/config.toml
    ```
 
-Hunk captures the mouse; hold Shift while selecting in Ghostty to select note
-text, for example for text-to-speech.
+Hunk captures the mouse; hold Shift while selecting, as most terminals expect
+when a program uses the mouse, to select note text, for example for
+text-to-speech.
