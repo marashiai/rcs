@@ -1,7 +1,8 @@
 # rcs
 
 Personal dotfiles: vim configuration,
-[LazyVim](https://www.lazyvim.org/) customizations, and the Hunk review setup.
+[LazyVim](https://www.lazyvim.org/) customizations, the Hunk review setup, and
+Claude Code hooks.
 
 ```
 README.md     this file
@@ -9,6 +10,7 @@ vimrc         the vim config (-> ~/.vimrc)
 nvim/         shim so plain nvim reuses ~/.vimrc
 lazyvim/      LazyVim customizations
 hunk/         Hunk configuration
+claude/       Claude Code hooks
 ```
 
 ## Plain vim
@@ -87,3 +89,20 @@ every note on `F8`.
 Hunk captures the mouse; hold Shift while selecting, as most terminals expect
 when a program uses the mouse, to select note text, for example for
 text-to-speech.
+
+## Claude Code hooks
+
+The hooks in `claude/hooks/` hold Claude to a TL;DR reply unless the user
+writes "elaborate", the same rule as the `ground-rules` skill in
+`marashiai/skills`. `tldr-reply.py` adds the rule to each message in an
+interactive session and asks once for a rewrite when a reply breaks it.
+`rota-tldr.py` stops a `rota say`, `rota reply` or `rota ask` message that
+breaks it, so the rota agent rewrites it before sending.
+
+1. Link the hooks into place:
+   ```sh
+   mkdir -p ~/.claude/hooks
+   ln -sf "$PWD"/claude/hooks/*.py ~/.claude/hooks/
+   ```
+2. Add the `hooks` block from `claude/settings.json` to
+   `~/.claude/settings.json`.
